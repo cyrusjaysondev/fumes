@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* ---------------------------------------------------------------------
+   Mermaid diagrams in the in-app help page.
+
+   Mermaid renders node labels as foreignObject + a <span class="nodeLabel">.
+   By default the span is `white-space: nowrap`, which clips long text and
+   causes the well-known "label cut off" problem. The rules below let
+   labels wrap inside the node, while keeping arrows/edges crisp.
+   --------------------------------------------------------------------- */
+.help-mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.help-mermaid .nodeLabel,
+.help-mermaid .edgeLabel,
+.help-mermaid .label foreignObject > div,
+.help-mermaid foreignObject span,
+.help-mermaid foreignObject p {
+  white-space: normal !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.help-mermaid foreignObject {
+  overflow: visible;
+}
+
+.help-mermaid .messageText,
+.help-mermaid .loopText,
+.help-mermaid .noteText {
+  white-space: normal;
+}

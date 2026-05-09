@@ -1,0 +1,1 @@
+function e(e,t){return JSON.stringify({lrn:e,sid:t})}function t(e){try{let t=e.trim();t.startsWith(`{`)||(t=atob(t));let n=JSON.parse(t);return typeof n?.lrn==`string`&&typeof n?.sid==`string`?n:null}catch{return null}}function n(e){return[e.first_name,e.middle_name,e.last_name,e.suffix].filter(Boolean).join(` `)}export{n,t as r,e as t};
